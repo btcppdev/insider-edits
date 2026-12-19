@@ -1,7 +1,7 @@
 # Insider Edits
 
 Insider Edits is an Android app for writing and reviewing Bitcoin++ Insider Edition
-articles on Supernote Manta and Nomad. Version 0.9.1 uses the
+articles on Supernote Manta and Nomad. Version 0.9.2 uses the
 [Insider v1 API](https://beta.btcpp.dev/api/v1/openapi.json). Save your own
 drafts directly and send other authors comments and proposed edits.
 
@@ -35,7 +35,7 @@ when you leave the app. Wake the device and return to Insider Edits to
 finish pairing. If the code expires, start sign-in again.
 
 No email, browser or client ID entry is needed on the Supernote.
-In **Drafts**, tap the circled **i** to check the client ID after pairing.
+In **Drafts**, tap the circled **i** to check the client ID in **App Info** after pairing.
 Versions 0.7.2 and later use `btcpp_insider_edits`. Earlier versions use `btcpp_notedita`.
 [bitcoin++ PR #59](https://github.com/btcppdev/website/pull/59) registered the
 new client while preserving earlier grants.
@@ -66,7 +66,8 @@ appear last in their respective sorts. **Reviews** opens unfinished work,
 including reviews of older revisions. Simply opening a draft doesn't
 create a saved review.
 
-Tap the circled **i** to open **Connection info** and see the saved account, sign-in
+Tap the circled **i** to open **App Info**. The installed version and build number
+appear under the heading. Below them you’ll find the saved account, sign-in
 method, Insider API address, permissions and last successful draft refresh.
 OAuth sessions also show the sign-in server, public client ID and access
 token expiry. Token values stay hidden. This read-only panel works offline

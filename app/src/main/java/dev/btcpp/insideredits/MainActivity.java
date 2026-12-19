@@ -3,10 +3,13 @@ package dev.btcpp.insideredits;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -234,7 +237,7 @@ public final class MainActivity extends Activity {
         page.plain(reviews, 18);
         header.addView(reviews);
         page.icon(header, R.drawable.ic_refresh, "Refresh", v -> { if (!busy) refresh(); });
-        page.icon(header, R.drawable.ic_info, "Connection info", v -> { if (!busy) connectionInfo(session, cache); });
+        page.icon(header, R.drawable.ic_info, getString(R.string.app_info), v -> { if (!busy) appInfo(session, cache); });
 
         LinearLayout sorts = new LinearLayout(this);
         sorts.setGravity(Gravity.CENTER);
@@ -710,11 +713,25 @@ public final class MainActivity extends Activity {
                 }).show();
     }
 
-    private void connectionInfo(JSONObject session, JSONObject cache) {
+    private String installedVersion() {
+        try {
+            PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
+            long build = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? info.getLongVersionCode() : info.versionCode;
+            if (!TextUtils.isEmpty(info.versionName)) return getString(R.string.app_version, info.versionName, build);
+        } catch (PackageManager.NameNotFoundException ignored) {
+            // Connection details remain useful even if package metadata is unavailable.
+        }
+        return getString(R.string.app_version_unavailable);
+    }
+
+    private void appInfo(JSONObject session, JSONObject cache) {
         HomePage panel = new HomePage(this);
         AlertDialog dialog = new AlertDialog.Builder(this).setView(panel).create();
         LinearLayout header = panel.row();
-        header.addView(panel.type("Connection info", 27, true), new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout title = column();
+        title.addView(panel.type(getString(R.string.app_info), 27, true));
+        title.addView(panel.type(installedVersion(), 17, false));
+        header.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
         Button close = button("Close", dialog::dismiss);
         panel.plain(close, 18);
         header.addView(close);
