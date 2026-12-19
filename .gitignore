@@ -1,0 +1,35 @@
+# Local tools and Android Studio settings
+.tools/
+.idea/
+*.iml
+local.properties
+.DS_Store
+
+# Gradle and Android build output
+.gradle/
+**/build/
+*.class
+*.dex
+*.apk
+*.apk.idsig
+*.aab
+*.apks
+
+# Credentials and signing keys
+.env
+.env.*
+signing.properties
+keystore.properties
+key.properties
+*.keystore
+*.jks
+*.p12
+
+# Device data, exported reviews and diagnostics
+workspace.enc
+workspace.enc.bak
+workspace.enc.new
+insider-review-*.json
+captures/
+*.hprof
+*.log
